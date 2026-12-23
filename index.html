@@ -22,7 +22,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:22px;a
 fieldset{border:0;padding:0;margin:0 0 24px}legend{padding:0;font-weight:700;font-size:18px;margin-bottom:10px}
 label{font-size:15px}
 input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
-input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}
+input[type=text],input[type=number],input[type=email],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
 .two label,.nums label{display:grid;gap:5px}
@@ -48,6 +48,7 @@ aside{position:sticky;top:16px;display:grid;gap:14px}
 .keep{background:var(--panel);border-radius:14px;padding:15px 18px}.keep strong{font-size:22px}
 .keep p{margin:2px 0 0;font-size:15px;color:var(--mute)}.keep.low{outline:3px solid var(--pink)}.keep.low p{color:var(--pink);font-weight:500}
 .acts{display:flex;flex-wrap:wrap;gap:8px}.acts .btn{flex:1 1 130px}
+#lead{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:8px}#lead label{flex:1 1 200px;display:grid;gap:5px}
 #said{min-height:24px;margin:0;font-weight:500}
 .low2{background:var(--panel);padding-block:36px}
 .low2 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
@@ -88,9 +89,11 @@ footer{padding-block:20px;font-size:14px}
 <section class="low2"><div class="wrap cols">
 <div><h2>Your rates</h2><p class="hint">Starting values only. Change them to match your area and your speed. They stay in this browser.</p><div class="nums" id="nums"></div></div>
 <div><h2>Saved quotes</h2><p class="hint" id="none">Nothing saved yet. Save a quote to reopen it when the customer replies.</p><ul id="saved"></ul>
+<h2 style="margin-top:28px">Want your logo and customer list in here?</h2><p class="hint">We are deciding whether to build a paid version. Leave your email and we will write once, when it is ready.</p>
+<form id="lead"><label for="mail">Email<input type="email" id="mail" required maxlength="254" autocomplete="email"></label><button class="btn main" type="submit">Tell me when it is ready</button></form><p class="hint" id="leadSaid" role="status"></p>
 <h2 style="margin-top:28px">How the price is worked out</h2><p class="hint">Each room adds cleaning minutes. Room size, condition and type of clean raise or lower them. Hours times your hourly rate gives the cleaning price, the repeat discount comes off that, extras go on top, and the total rounds to the nearest 5.</p></div>
 </div></section>
-<footer class="wrap">Estimates only. Look at the home before you confirm a price. The names and rooms shown at first are an example.</footer>
+<footer class="wrap">Estimates only. Look at the home before you confirm a price. The names and rooms shown at first are an example. We count how many quotes are copied, saved or printed. Your quotes, names and prices never leave this browser.</footer>
 <script>
 {
 const $=i=>document.getElementById(i),KEY='cleanquote.v1',SKEY='cleanquote.saved.v1';
@@ -103,6 +106,10 @@ const fresh=()=>({rooms:{bed:3,bath:2,half:0,kit:1,liv:1},extras:{oven:1,fridge:
 const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
 const merge=o=>{const f=fresh();return{...f,...o,rooms:{...f.rooms,...o?.rooms},extras:{...f.extras,...o?.extras},n:{...f.n,...o?.n}}};
 let S=merge(read(KEY,{})),saved=read(SKEY,[]);if(!Array.isArray(saved))saved=[];
+const API='https://qsbamyabwjqzbifcvryo.supabase.co/rest/v1/',PUB='sb_publishable_Qtqk8ajqX8TcWOnrhpKAPQ_yzqVP6RS';
+const post=(t,b)=>fetch(API+t,{method:'POST',keepalive:true,headers:{apikey:PUB,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(b)});
+// One count per browser per day, whatever the visitor does with the quote.
+const used=kind=>{const day=new Date().toDateString();if(read('cleanquote.day',0)===day)return;post('usage_events',{kind}).then(x=>{if(x.ok)write('cleanquote.day',day)}).catch(()=>{})};
 const money=v=>S.cur+v.toLocaleString('en-US',{maximumFractionDigits:2});
 const num=v=>Number.isFinite(+v)&&+v>=0?+v:0;
 function calc(){
@@ -148,14 +155,16 @@ $('type').innerHTML=TYPES.map(pick('t','type')).join('');$('freq').innerHTML=FRE
 $('nums').innerHTML='<label for="cur">Currency<select id="cur"><option>$</option><option>£</option><option>€</option></select></label>'+NUMS.map(([k,l])=>`<label for="n-${k}">${l}<input type="number" id="n-${k}" min="0" step="any" inputmode="decimal"></label>`).join('');
 const say=t=>{$('said').textContent=t};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const o=S[b.dataset.g],k=b.dataset.k;o[k]=Math.min(40,Math.max(0,o[k]+ +b.dataset.d));draw()});
-document.addEventListener('input',e=>{const t=e.target,i=t.id;if(t.name==='type')S.type=t.value;else if(t.name==='freq')S.freq=t.value;else if(i.startsWith('n-'))S.n[i.slice(2)]=num(t.value);else if(i)S[i]=t.value;draw()});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(i==='mail')return;if(t.name==='type')S.type=t.value;else if(t.name==='freq')S.freq=t.value;else if(i.startsWith('n-'))S.n[i.slice(2)]=num(t.value);else if(i)S[i]=t.value;draw()});
 $('form').addEventListener('submit',e=>e.preventDefault());
 const message=()=>{const c=calc();return[`Hi${S.cust?' '+S.cust:''}, here is your cleaning quote from ${S.biz||'us'}.`,'',...[...$('lines').children].map(x=>x.children[0].textContent+': '+x.children[1].textContent),'',`Total: ${money(c.total)} (${fr()[2]})`,$('pNote').textContent,'','Reply YES to book.'].join('\n')};
-$('copy').addEventListener('click',async()=>{if(!calc().hours)return say('Add the rooms first.');try{await navigator.clipboard.writeText(message());say('Copied. Paste it into a text or email.')}catch{say('Copying was blocked here. Select the quote text and copy it.')}});
-$('save').addEventListener('click',()=>{if(!calc().hours)return say('Add the rooms first.');saved.unshift({id:Date.now(),s:structuredClone(S),t:calc().total});say(write(SKEY,saved)?'Saved in this browser.':'This browser does not allow saving.');list()});
+$('copy').addEventListener('click',async()=>{if(!calc().hours)return say('Add the rooms first.');try{await navigator.clipboard.writeText(message());say('Copied. Paste it into a text or email.');used('copy')}catch{say('Copying was blocked here. Select the quote text and copy it.')}});
+$('save').addEventListener('click',()=>{if(!calc().hours)return say('Add the rooms first.');saved.unshift({id:Date.now(),s:structuredClone(S),t:calc().total});say(write(SKEY,saved)?'Saved in this browser.':'This browser does not allow saving.');used('save');list()});
 $('reset').addEventListener('click',()=>{const f=fresh();S={...f,biz:S.biz,note:S.note,cur:S.cur,n:S.n,cust:'',type:'std',rooms:{bed:0,bath:0,half:0,kit:0,liv:0},extras:{...f.extras,oven:0}};fill();say('Ready for the next home.')});
+$('lead').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button'),t=x=>{$('leadSaid').textContent=x};b.disabled=true;
+  try{const x=await post('leads',{email:$('mail').value.trim()});if(!x.ok)throw 0;$('mail').value='';t('Thanks. We will write when it is ready.')}catch{t('That did not go through. Please try again.')}b.disabled=false});
 let framed=true;try{framed=self!==top}catch{}
-if(framed)$('print').hidden=true;else $('print').addEventListener('click',()=>print());
+if(framed)$('print').hidden=true;else $('print').addEventListener('click',()=>{used('print');print()});
 function list(){
   $('none').hidden=saved.length>0;
   $('saved').replaceChildren(...saved.map(q=>{const e=document.createElement('li'),s=document.createElement('span');s.textContent=(q.s?.cust||'No name')+', '+(q.s?.cur||'$')+q.t+', '+new Date(q.id).toLocaleDateString('en-US',{month:'short',day:'numeric'});
