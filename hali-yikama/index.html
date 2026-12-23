@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Halı yıkama örnek sitesi</title>
+<meta name="claude:search" content="Halı yıkama firmaları için örnek kurumsal site. Ziyaretçi öncesi ve sonrası görselini kaydırır, halı türünü ve ölçüsünü seçer, yaklaşık fiyatı görür ve siparişi WhatsApp mesajı olarak gönderir. Büyük halı görselleri, lacivert ve kırmızı bölümler, fiyat listesi ve sık sorulan sorular içerir.">
+<meta name="description" content="Halınızı adresinizden alalım, yıkayıp teslim edelim. Yaklaşık fiyatı hemen görün, WhatsApp'tan sipariş verin.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Halı yıkama firmaları için örnek site">
+<meta property="og:description" content="Müşteri ölçüyü seçer, yaklaşık fiyatı görür, siparişi WhatsApp'tan gönderir.">
+<meta property="og:image" content="https://zeynepangi2-boop.github.io/cleaning-quote-maker/hali-yikama/img/salon.jpg">
+<meta property="og:url" content="https://zeynepangi2-boop.github.io/cleaning-quote-maker/hali-yikama/">
+<meta property="og:type" content="website">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#13213c;--red:#a51d2d;--teal:#1f6a70;--sand:#f1ece4;--line:#d9d2c6;--mut:#566074}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:#fff;color:var(--navy);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+.in{max-width:1200px;margin:auto;padding-inline:max(20px,env(safe-area-inset-left))}
+section{padding-block:clamp(56px,8vw,104px)}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(38px,5.4vw,66px);font-weight:800}
+h2{font-size:clamp(30px,3.8vw,46px);font-weight:800}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+p{margin:0}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mut);max-width:54ch;margin-top:16px}
+a{color:inherit}
+.note{background:var(--navy);color:#fff;font-size:14px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:9;background:#fffffff2;border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:30px;height:72px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;font-size:20px;line-height:1.1;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:500;font-size:16px;padding:10px 0}nav a:hover{color:var(--red)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:0;border-radius:10px;background:var(--red);color:#fff;font:700 17px Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:#86121f}.btn.wa{background:#0c7a46}.btn.wa:hover{background:#085c34}
+.btn.ghost{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--navy)}.btn.ghost:hover{background:var(--sand)}
+.btn svg{width:22px;height:22px;flex:none}
+:focus-visible{outline:3px solid #2a9aa3;outline-offset:3px}
+.hero{padding:0;position:relative;background:#fff;overflow:hidden}
+.hero img{position:absolute;inset:0 0 0 auto;width:78%;height:100%;object-fit:cover;object-position:50% 100%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#fff 22%,#ffffffd9 36%,#fff0 56%)}
+.hero .in{position:relative;z-index:1;min-height:min(680px,82vh);display:flex;flex-direction:column;justify-content:center;padding-block:64px}
+.hero h1,.hero .lead{max-width:560px}.hero .lead{color:#33405a}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{background:var(--navy);color:#fff}
+.facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;padding-block:30px}
+.facts div{display:flex;gap:14px;align-items:flex-start;font-weight:600;line-height:1.35}
+.facts svg{width:30px;height:30px;flex:none;color:#e9b9a9}
+.ba .in{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.cmp{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;--x:50%;box-shadow:0 24px 50px -24px #13213c80}
+.cmp img{position:absolute;inset:0;height:100%;object-fit:cover}
+.cmp .d{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x);width:3px;margin-left:-1.5px;background:#fff}
+.cmp i{position:absolute;top:50%;left:var(--x);width:52px;height:52px;margin:-26px;border-radius:50%;background:#fff;z-index:1;display:grid;place-items:center;box-shadow:0 4px 14px #0005}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:2;touch-action:pan-y}
+.cmp:has(:focus-visible){outline:3px solid #2a9aa3;outline-offset:3px}
+.tag{position:absolute;bottom:14px;background:#13213ce6;color:#fff;font-weight:600;font-size:15px;padding:5px 13px;border-radius:7px;z-index:1}
+.calc{background:var(--sand)}
+.cg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;margin-top:38px;align-items:start}
+.box{background:#fff;border-radius:16px;padding:clamp(20px,3vw,34px)}
+fieldset{border:0;padding:0;margin:0 0 28px}legend,.lb{font-weight:700;font-size:18px;padding:0;margin-bottom:12px;display:block}
+.types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.types label{cursor:pointer;text-align:center;font-weight:600;font-size:15px;line-height:1.25}
+.types input{position:absolute;opacity:0}
+.sw{display:block;height:74px;border-radius:10px;margin-bottom:8px;box-shadow:inset 0 0 0 1px #0002}
+.types input:checked+.sw{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--red)}
+.types input:focus-visible+.sw{outline:3px solid #2a9aa3;outline-offset:7px}
+.types small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.sizes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sizes button{min-height:62px;border-radius:10px;border:1.5px solid var(--line);background:#fff;color:inherit;font:700 16px/1.25 Figtree,system-ui,sans-serif;cursor:pointer}
+.sizes button:hover{border-color:var(--red);background:#fdf5f4}.sizes small{display:block;font-weight:400;font-size:14px;color:var(--mut)}
+.own{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;margin-top:14px;align-items:end}
+.own label,.adr{font-size:15px;font-weight:500;display:block}
+input.t{width:100%;height:50px;border:1.5px solid var(--line);border-radius:10px;padding:0 13px;font:16px Figtree,system-ui,sans-serif;color:inherit;background:#fff;margin-top:4px}
+#err{color:#a01020;font-weight:500;font-size:15px;margin-top:8px}
+.sum{position:sticky;top:96px;background:var(--navy);color:#fff}
+.sum ul{list-style:none;padding:0;margin:16px 0 0}
+.sum li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #ffffff2e;line-height:1.3}
+.sum li small{display:block;color:#c3cbdb;font-size:14px}
+.q{display:flex;align-items:center;gap:2px}.q button{width:44px;height:44px;border:0;border-radius:8px;background:#ffffff1c;color:#fff;font-size:21px;cursor:pointer}.q button:hover{background:#ffffff38}.q b{min-width:24px;text-align:center}
+.pr{font-weight:700;min-width:76px;text-align:right;font-variant-numeric:tabular-nums}
+.tot{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:20px 0 2px}.tot b{font-size:38px;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.hint{font-size:15px;color:#c3cbdb;margin-bottom:16px}
+.sum input.t{border-color:#ffffff50;background:#ffffff14;color:#fff}.sum input.t::placeholder{color:#c3cbdb}
+.sum .btn{width:100%;margin-top:14px;min-height:56px}
+.how .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.how img{border-radius:16px;aspect-ratio:5/4.4;object-fit:cover}
+ol{list-style:none;padding:0;margin:30px 0 0;counter-reset:a}
+ol li{counter-increment:a;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding-bottom:22px;position:relative}
+ol li::before{content:counter(a);width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;z-index:1}
+ol li:not(:last-child)::after{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:var(--line)}
+ol p,.svc p{color:var(--mut);margin-top:4px}
+.dark{background:var(--navy);color:#fff}.dark .lead{color:#c3cbdb}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pg img{border-radius:16px;aspect-ratio:16/11;object-fit:cover}
+dl{margin:26px 0 0}dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid #ffffff2e;font-size:18px}dd{margin:0;font-weight:700;white-space:nowrap}
+.fq{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:700;font-size:19px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}summary::-webkit-details-marker{display:none}summary::after{content:"+";font-size:26px;line-height:1;color:var(--red);font-weight:500}details[open] summary::after{content:"–"}details p{padding-bottom:20px;color:var(--mut);max-width:62ch}
+.end{background:var(--red);color:#fff;padding-block:clamp(44px,6vw,72px)}.end .in{display:flex;justify-content:space-between;align-items:center;gap:28px;flex-wrap:wrap}.end .btn{background:#fff;color:var(--navy)}.end .btn:hover{background:var(--sand)}
+footer{background:#0c1629;color:#c3cbdb;padding-block:52px;font-size:16px}footer .in{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}footer b{color:#fff;display:block;margin-bottom:8px}footer .logo{color:#fff;margin-bottom:12px}
+.bar{display:none}
+@media(max-width:940px){nav{display:none}.ba .in,.how .in,.pg,.fq,.cg{grid-template-columns:minmax(0,1fr)}.facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}.sum{position:static}}
+@media(max-width:640px){
+.hero{background:#fff}.hero img{position:static;width:100%;height:auto;aspect-ratio:4/3;object-position:50% 100%}.hero::after{display:none}.hero .in{min-height:0;padding-block:36px 30px}.acts .btn{width:100%}
+header .in{height:64px}header .btn{display:none}
+.types{grid-template-columns:repeat(3,minmax(0,1fr))}.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}.own{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.own .btn{grid-column:1/-1}
+.facts .in{gap:20px 16px;font-size:15px}.facts svg{width:25px;height:25px}
+footer .in{grid-template-columns:minmax(0,1fr)}footer{padding-bottom:110px}
+.sum li{grid-template-columns:minmax(0,1fr) auto}.sum .pr{grid-column:2;grid-row:1}.sum .q{grid-column:1/-1}
+.bar.off{display:none!important}.bar{display:block;position:fixed;inset:auto 0 0;z-index:8;background:#fff;padding:10px 16px max(10px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px #13213c26}.bar .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="w" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 1.8a8.2 8.2 0 1 1-4.3 15.2l-.3-.2-2.9.8.8-2.8-.2-.3A8.2 8.2 0 0 1 12 3.8zM8.5 7.3c-.2 0-.5.1-.7.3-.3.3-.9.9-.9 2.1s.9 2.4 1 2.6c.2.2 1.800 2.800 4.400 3.800 2.200.9 2.600.7 3.100.6.5 0 1.500-.6 1.700-1.200.2-.6.2-1.100.2-1.200-.1-.1-.3-.2-.500-.3l-1.700-.8c-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.500.1-.3-.1-1.100-.4-2-1.200-.8-.7-1.300-1.500-1.400-1.800-.1-.2 0-.4.1-.5l.4-.4.2-.4v-.4l-.8-1.900c-.2-.5-.4-.5-.6-.5z"/></symbol>
+<symbol id="lg" viewBox="0 0 40 40"><rect width="40" height="40" rx="9" fill="#a51d2d"/><path d="M20 6 34 20 20 34 6 20z" fill="#fff"/><path d="M20 12.500 27.500 20 20 27.500 12.500 20z" fill="#13213c"/><path d="m20 17 3 3-3 3-3-3z" fill="#fff"/></symbol></svg>
+<div class="note">Örnek sitedir. Firma adı, fiyatlar ve hizmet bilgileri temsilidir.</div>
+<header><div class="in"><a class="logo" href="#ust"><svg width="40" height="40" aria-hidden="true"><use href="#lg"/></svg>Örnek Halı Yıkama</a>
+<nav aria-label="Ana menü"><a href="#fark">Sonuçlar</a><a href="#hesapla">Fiyat hesapla</a><a href="#surec">Nasıl yıkıyoruz</a><a href="#fiyat">Fiyatlar</a><a href="#sorular">Sorular</a></nav>
+<a class="btn wa" data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>WhatsApp</a></div></header>
+<main id="ust">
+<section class="hero"><div class="in"><h1>Halınız ilk günkü renklerine dönsün</h1>
+<p class="lead">Adresinizden alıyoruz, türüne uygun yıkayıp kurutuyoruz, evinize teslim ediyoruz. Fiyatı baştan bilirsiniz.</p>
+<div class="acts"><a class="btn" href="#hesapla">Fiyatımı hesapla</a><a class="btn ghost" href="#fark">Farkı gör</a></div></div>
+<img src="img/salon.jpg" width="1800" height="1012" alt="Aydınlık bir salonda temizlenmiş desenli halı" fetchpriority="high"></section>
+<div class="facts"><div class="in" id="facts"></div></div>
+<section class="ba" id="fark"><div class="in"><div><h2>Aynı halı, yıkamadan önce ve sonra</h2><p class="lead">Ortadaki çizgiyi sağa sola kaydırın. Kir tabakası gittiğinde desen ve renkler yeniden ortaya çıkar.</p><p style="font-size:15px;color:var(--mut);margin-top:16px">Görsel temsilidir. Firmanın kendi öncesi ve sonrası fotoğrafları burada yer alır.</p></div>
+<div class="cmp" id="cmp"><img src="img/temiz.jpg" width="1600" height="1000" alt="Halının yıkandıktan sonraki hali"><img class="d" src="img/kirli.jpg" width="1600" height="1000" alt="Halının yıkanmadan önceki lekeli hali"><span class="tag" style="left:14px">Önce</span><span class="tag" style="right:14px">Sonra</span><i aria-hidden="true"><svg width="26" height="16" fill="none" stroke="#13213c" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"><path d="M7 2 2 8l5 6M19 2l5 6-5 6"/></svg></i><input type="range" id="sl" min="0" max="100" value="50" aria-label="Öncesi ve sonrası karşılaştırması"></div></div></section>
+<section class="calc" id="hesapla"><div class="in"><h2>Fiyatınızı bir dakikada öğrenin</h2><p class="lead">Halı türünü seçin, ölçüsüne dokunun. Birden fazla halı ekleyebilirsiniz.</p>
+<div class="cg"><div class="box"><fieldset><legend>Halının türü</legend><div class="types" id="types"></div></fieldset>
+<span class="lb">Ölçüsü</span><div class="sizes" id="sizes"></div>
+<div class="own"><label for="en">En (cm)<input class="t" id="en" inputmode="numeric" placeholder="150"></label><label for="boy">Boy (cm)<input class="t" id="boy" inputmode="numeric" placeholder="220"></label><button class="btn ghost" id="add">Ekle</button></div><p id="err" role="alert"></p></div>
+<div class="box sum"><h3>Sipariş özeti</h3><ul id="list"></ul><div class="tot"><span id="m2"></span><b id="tot" aria-live="polite"></b></div><p class="hint" id="hint"></p>
+<label class="adr" for="adr">İlçe ve mahalle<input class="t" id="adr" placeholder="Bağcılar, Kirazlı" autocomplete="off"></label>
+<a class="btn wa" id="wa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>WhatsApp'tan gönder</a></div></div></div></section>
+<section class="how" id="surec"><div class="in"><img src="img/kopuk.jpg" width="1280" height="880" loading="lazy" alt="Fırça ve köpükle yıkanan halının yakın görünümü"><div><h2>Halınız bizdeyken neler oluyor?</h2><ol id="steps"></ol></div></div></section>
+<section class="dark" id="fiyat"><div class="in pg"><div><h2>Metrekare fiyatları</h2><p class="lead">Halınızı teslim alırken birlikte ölçeriz. Onayınız olmadan yıkamaya başlamayız.</p><dl id="pl"></dl></div><img src="img/rulo.jpg" width="1280" height="880" loading="lazy" alt="Teslimata hazır, rulo yapılmış temiz halılar"></div></section>
+<section id="sorular"><div class="in fq"><div><h2>Sık sorulan sorular</h2><p class="lead">Aklınıza takılan başka bir şey varsa WhatsApp'tan yazın.</p></div><div id="faq"></div></div></section>
+<section class="end"><div class="in"><h2>Halınızı ne zaman alalım?</h2><a class="btn" data-wa target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#w"/></svg>WhatsApp'tan yazın</a></div></section>
+</main>
+<footer><div class="in"><div><span class="logo"><svg width="40" height="40" aria-hidden="true"><use href="#lg"/></svg>Örnek Halı Yıkama</span><p>Halı, kilim ve yolluk yıkama. Adresten alım ve teslim.</p></div><div><b>İletişim</b>Telefon: 0212 000 00 00<br>Örnek Mah. Örnek Sk. No: 1, İstanbul</div><div><b>Çalışma saatleri</b>Pazartesi - Cumartesi<br>08.30 - 20.00</div></div></footer>
+<div class="bar"><a class="btn" href="#hesapla" id="barb">Fiyatımı hesapla</a></div>
+<script>{
+// FİRMA AYARLARI: telefon (90 ile başlar), en az tutar, tür ve m² fiyatları
+const TEL='',MIN=750;
+const T=[['Makine halısı',100,'repeating-linear-gradient(45deg,#a51d2d 0 9px,#13213c 9px 13px,#e9dcc0 13px 18px)'],['Shaggy',160,'radial-gradient(circle at 30% 30%,#d8cbb8 0 3px,#0000 4px) 0 0/9px 9px,radial-gradient(circle at 70% 70%,#b9a78f 0 3px,#0000 4px) 0 0/8px 8px,#c9b9a3'],['Yün halı',170,'repeating-linear-gradient(90deg,#1f6a70 0 12px,#e9dcc0 12px 15px,#17525a 15px 25px)'],['Bambu / ipek',220,'linear-gradient(120deg,#8a93a8,#dfe3ec 40%,#9aa3b8 62%,#eef0f5)'],['El dokuma',250,'conic-gradient(from 45deg,#a51d2d 25%,#13213c 0 50%,#a51d2d 0 75%,#b98a3c 0) 0 0/24px 24px']];
+const Z=[[80,150],[120,180],[160,230],[200,300]];
+const $=i=>document.getElementById(i),tl=n=>Math.round(n).toLocaleString('tr-TR')+' TL',m2=n=>n.toLocaleString('tr-TR',{maximumFractionDigits:1})+' m²';
+const ic=d=>`<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+$('facts').innerHTML=[['<path d="M2 8h16v13H2zM18 13h6l4 4v4H18z"/><circle cx="8" cy="22" r="2.500"/><circle cx="22" cy="22" r="2.500"/>','Adresinizden alım ve teslim'],['<path d="M3 20 20 3l7 7-17 17zM8 15l3 3M12 11l4 4M16 7l3 3"/>','Ölçü, teslim alırken yanınızda'],['<path d="M15 3c5 6 8 10 8 14a8 8 0 0 1-16 0c0-4 3-8 8-14zM11 18a4 4 0 0 0 4 4"/>','Türüne uygun yıkama'],['<path d="M4 5h22v16H13l-6 5v-5H4zM9 11h12M9 15h8"/>','WhatsApp ile kolay sipariş']].map(a=>`<div>${ic(a[0])}<span>${a[1]}</span></div>`).join('');
+$('steps').innerHTML=[['Teslim alma ve ölçüm','Halınızı kapıda ölçer, fişinizi veririz.'],['Toz alma','Yıkamadan önce liflerin arasındaki toz ve kum çıkarılır.'],['Yıkama ve durulama','Halının cinsine uygun şampuanla yıkanır, bol suyla durulanır.'],['Kurutma ve kontrol','Nem kalmayana kadar kurutulur, lekeler son kez gözden geçirilir.'],['Teslimat','Paketlenmiş olarak evinize getirilir.']].map(a=>`<li><div><h3>${a[0]}</h3><p>${a[1]}</p></div></li>`).join('');
+$('pl').innerHTML=T.map(t=>`<div><dt>${t[0]}</dt><dd>${t[1]} TL</dd></div>`).join('')+`<div><dt>En az servis tutarı</dt><dd>${MIN} TL</dd></div>`;
+$('faq').innerHTML=[['Halım ne zaman teslim edilir?','Teslim günü, halı alınırken size söylenir. Süre halının türüne ve hava durumuna göre değişir.'],['Hesaplanan fiyat kesin mi?','Yaklaşık fiyattır. Kesin tutar, halı teslim alınırken ölçülünce belli olur.'],['Her leke çıkar mı?','Çoğu leke yıkamayla çıkar veya azalır. Eski lekeler ve boya için halıyı görüp önceden bilgi veririz.'],['Ödemeyi nasıl yapıyorum?','Teslimatta nakit, kart veya havale ile ödeyebilirsiniz.'],['Hangi bölgelere geliyorsunuz?','Hizmet verilen ilçeler burada yazar. Emin değilseniz konumunuzu WhatsApp\'tan gönderin.']].map((a,i)=>`<details${i?'':' open'}><summary>${a[0]}</summary><p>${a[1]}</p></details>`).join('');
+$('types').innerHTML=T.map((t,i)=>`<label><input type="radio" name="tur" id="tur${i}" value="${i}"${i?'':' checked'}><span class="sw" style="background:${t[2]}"></span>${t[0]}<small>${t[1]} TL/m²</small></label>`).join('');
+$('sizes').innerHTML=Z.map((z,i)=>`<button type="button" data-z="${i}">${z[0]} × ${z[1]}<small>${m2(z[0]*z[1]/1e4)}</small></button>`).join('');
+let B=[{t:0,w:200,l:300,n:1},{t:1,w:120,l:180,n:1}];
+const href=s=>'https://wa.me/'+TEL+'?text='+encodeURIComponent(s);
+document.querySelectorAll('[data-wa]').forEach(a=>a.href=href('Merhaba, halı yıkatmak istiyorum. Bilgi alabilir miyim?'));
+function draw(){let a=0,s=0;
+ $('list').innerHTML=B.map((b,i)=>{const m=b.w*b.l/1e4*b.n,p=m*T[b.t][1];a+=m;s+=p;return `<li><span>${T[b.t][0]}<small>${b.w} × ${b.l} cm</small></span><span class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="${T[b.t][0]} azalt">−</button><b>${b.n}</b><button type="button" data-i="${i}" data-d="1" aria-label="${T[b.t][0]} artır">+</button></span><span class="pr">${tl(p)}</span></li>`}).join('')||'<li>Henüz halı eklemediniz.</li>';
+ const t=B.length?Math.max(s,MIN):0;$('m2').textContent=B.length?'Toplam '+m2(a):'Toplam';$('tot').textContent=tl(t);
+ $('hint').textContent=B.length&&s<MIN?`En az servis tutarı ${tl(MIN)} uygulanır.`:'Yaklaşık tutardır, teslim alırken ölçülür.';
+ $('wa').href=href(B.length?['Merhaba, halı yıkatmak istiyorum.',...B.map(b=>`• ${b.n} adet ${T[b.t][0]}, ${b.w} x ${b.l} cm`),`Toplam: ${m2(a)}, yaklaşık ${tl(t)}`,$('adr').value.trim()&&'Adres: '+$('adr').value.trim(),'Ne zaman alabilirsiniz?'].filter(Boolean).join('\n'):'Merhaba, halı yıkatmak istiyorum. Bilgi alabilir miyim?')}
+function put(w,l){const t=+document.querySelector('[name=tur]:checked').value,o=B.find(b=>b.t==t&&b.w==w&&b.l==l);o?o.n++:B.push({t,w,l,n:1});$('err').textContent='';draw()}
+$('sizes').onclick=e=>{const b=e.target.closest('button');if(b)put(...Z[b.dataset.z])};
+$('add').onclick=()=>{const w=+$('en').value,l=+$('boy').value;if(!(w>=30&&l>=30&&w<=1500&&l<=1500)){$('err').textContent='En ve boyu santimetre olarak girin. Örneğin 150 ve 220.';return}put(w,l);$('en').value=$('boy').value=''};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const o=B[b.dataset.i];o.n+=+b.dataset.d;if(o.n<1)B.splice(b.dataset.i,1);draw()};
+$('adr').oninput=draw;$('sl').oninput=e=>$('cmp').style.setProperty('--x',e.target.value+'%');
+draw();
+const seen=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));document.querySelector('.bar').classList.toggle('off',seen.size>0)});
+[document.querySelector('.acts'),$('hesapla')].forEach(e=>io.observe(e));
+}</script></body></html>
