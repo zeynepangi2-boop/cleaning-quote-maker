@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cleaning quote maker</title>
+<meta name="description" content="Free house cleaning price calculator. Enter rooms and extras, get a price and a ready-to-send quote in about a minute.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffd52e'/%3E%3Cpath d='M9 7h14v18l-3.5-2.500L16 25l-3.500-2.500L9 25z' fill='%231d1a14'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd52e,#2b2408);--ink:light-dark(#1d1a14,#fff6d2);--panel:light-dark(#fff,#1a160a);--line:light-dark(#d9d2bd,#544a25);--soft:light-dark(#fff3b8,#3a310f);--mute:light-dark(#5d5646,#cbbf94);--pink:light-dark(#c81e5b,#ff8db3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-block:26px 18px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;letter-spacing:-.02em}
+header p{margin:0;max-width:56ch;font-size:17px}
+h2{font-size:21px;line-height:1.2;margin:0 0 14px}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:22px;align-items:start;padding-bottom:36px}
+.panel{background:var(--panel);border-radius:18px;padding:22px}
+fieldset{border:0;padding:0;margin:0 0 24px}legend{padding:0;font-weight:700;font-size:18px;margin-bottom:10px}
+label{font-size:15px}
+input,select,textarea,button{font:inherit;font-size:16px;color:inherit}
+input[type=text],input[type=number],select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.two label,.nums label{display:grid;gap:5px}
+.step{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.step div{display:flex;align-items:center;gap:4px}
+.step output{width:34px;text-align:center;font-weight:700;font-size:18px}
+.step button,.btn{min-height:44px;border-radius:10px;border:1.5px solid var(--ink);background:transparent;cursor:pointer}
+.step button{width:44px;font-size:20px;line-height:1}
+.btn{padding:9px 16px;font-weight:500}.btn.main{background:var(--ink);color:var(--panel)}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.pick label{position:relative}.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.pick span{display:grid;place-items:center;text-align:center;min-height:46px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px}
+.pick input:checked+span{background:var(--ink);color:var(--panel);border-color:var(--ink);font-weight:500}
+.pick input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+aside{position:sticky;top:16px;display:grid;gap:14px}
+.paper{background:#fff;color:#1d1a14;color-scheme:light;padding:26px 24px 34px;box-shadow:0 14px 30px -14px #0007;clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.paper .biz{font-weight:700;font-size:20px;overflow-wrap:anywhere}.paper .to{color:#5d5646;margin-bottom:14px;overflow-wrap:anywhere}
+.paper ul{list-style:none;margin:0;padding:0}.paper li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed #cfc8b4}
+.paper li b{font-weight:500;white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:14px}
+.tot strong{font-size:46px;line-height:1;letter-spacing:-.02em}
+.paper small{display:block;margin-top:12px;font-size:14px;color:#5d5646;overflow-wrap:anywhere}
+.keep{background:var(--panel);border-radius:14px;padding:15px 18px}.keep strong{font-size:22px}
+.keep p{margin:2px 0 0;font-size:15px;color:var(--mute)}.keep.low{outline:3px solid var(--pink)}.keep.low p{color:var(--pink);font-weight:500}
+.acts{display:flex;flex-wrap:wrap;gap:8px}.acts .btn{flex:1 1 130px}
+#said{min-height:24px;margin:0;font-weight:500}
+.low2{background:var(--panel);padding-block:36px}
+.low2 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:36px}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:12px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 14px;max-width:62ch}
+#saved{list-style:none;padding:0;margin:0}#saved li{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+#saved li>span{flex:1 1 150px;overflow-wrap:anywhere}
+footer{padding-block:20px;font-size:14px}
+.bar{display:none}
+@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}
+.bar{display:flex;position:sticky;bottom:0;z-index:2;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:var(--bg);padding:9px max(16px,3vw)}.bar strong{font-size:24px}.bar a{color:inherit;padding:10px 0}}
+@media print{body{background:#fff}body *{visibility:hidden}.paper,.paper *{visibility:visible}.paper{position:absolute;inset:0 0 auto 0;box-shadow:none;clip-path:none}.bar,.low2,footer,header,.panel,.keep,.acts{display:none}}
+</style>
+</head>
+<body>
+<header class="wrap"><h1>Price a cleaning job in a minute</h1><p>Tap in the rooms, get a price you can stand behind, and send the quote before you leave the driveway.</p></header>
+<main class="wrap">
+<form class="panel" id="form">
+<fieldset><legend>The home</legend><div id="rooms"></div>
+<div class="two" style="margin-top:14px"><label for="size">Room size<select id="size"><option value="0.85">Smaller than usual</option><option value="1">Average</option><option value="1.25">Larger than usual</option></select></label>
+<label for="state">Condition<select id="state"><option value="0.9">Tidy, cleaned often</option><option value="1">Normal</option><option value="1.3">Heavy build-up</option></select></label></div></fieldset>
+<fieldset><legend>Type of clean</legend><div class="pick" id="type"></div></fieldset>
+<fieldset><legend>How often</legend><div class="pick" id="freq"></div></fieldset>
+<fieldset><legend>Extras</legend><div id="extras"></div></fieldset>
+<fieldset style="margin:0"><legend>On the quote</legend><div class="two">
+<label for="biz">Your business name<input type="text" id="biz" maxlength="60" autocomplete="organization"></label>
+<label for="cust">Customer<input type="text" id="cust" maxlength="60" autocomplete="off"></label></div>
+<label for="note" style="display:grid;gap:5px;margin-top:12px">Note to the customer<textarea id="note" rows="2" maxlength="240"></textarea></label></fieldset>
+</form>
+<aside id="quote">
+<section class="paper" aria-label="Quote"><div class="biz" id="pBiz"></div><div class="to" id="pTo"></div><ul id="lines"></ul><div class="tot"><span id="per"></span><strong id="total" aria-live="polite"></strong></div><small id="pNote"></small></section>
+<div class="keep" id="keep"><strong id="keepN"></strong><p id="keepT"></p></div>
+<div class="acts"><button class="btn main" id="copy" type="button">Copy as message</button><button class="btn" id="save" type="button">Save quote</button><button class="btn" id="print" type="button">Print or PDF</button><button class="btn" id="reset" type="button">New quote</button></div>
+<p id="said" role="status"></p>
+</aside>
+</main>
+<div class="bar"><span>Quote <strong id="total2"></strong></span><a href="#quote">See the quote</a></div>
+<section class="low2"><div class="wrap cols">
+<div><h2>Your rates</h2><p class="hint">Starting values only. Change them to match your area and your speed. They stay in this browser.</p><div class="nums" id="nums"></div></div>
+<div><h2>Saved quotes</h2><p class="hint" id="none">Nothing saved yet. Save a quote to reopen it when the customer replies.</p><ul id="saved"></ul>
+<h2 style="margin-top:28px">How the price is worked out</h2><p class="hint">Each room adds cleaning minutes. Room size, condition and type of clean raise or lower them. Hours times your hourly rate gives the cleaning price, the repeat discount comes off that, extras go on top, and the total rounds to the nearest 5.</p></div>
+</div></section>
+<footer class="wrap">Estimates only. Look at the home before you confirm a price. The names and rooms shown at first are an example.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),KEY='cleanquote.v1',SKEY='cleanquote.saved.v1';
+const ROOMS=[['bed','Bedrooms',25],['bath','Full bathrooms',30],['half','Half bathrooms',12],['kit','Kitchens',35],['liv','Living areas',20]];
+const TYPES=[['std','Standard'],['deep','Deep clean'],['move','Move-out']];
+const FREQS=[['once','One time','one visit'],['week','Weekly','per visit, weekly'],['two','Every 2 weeks','per visit, every 2 weeks'],['four','Every 4 weeks','per visit, every 4 weeks']];
+const EXTRAS=[['oven','Inside oven'],['fridge','Inside fridge'],['win','Inside windows'],['load','Laundry loads'],['linen','Beds changed'],['pet','Pet hair treatment']];
+const NUMS=[['rate','Hourly rate per cleaner',45],['crew','Cleaners on the job',1],['deep','Deep clean, times standard',1.6],['move','Move-out, times standard',1.8],['week','Weekly discount %',15],['two','2-week discount %',10],['four','4-week discount %',5],['oven','Oven price',35],['fridge','Fridge price',35],['win','Each window',6],['load','Each laundry load',20],['linen','Each bed changed',12],['pet','Pet hair price',35],['sup','Supplies per visit',8],['trav','Travel per visit',10],['min','Least you want per hour',28]];
+const fresh=()=>({rooms:{bed:3,bath:2,half:0,kit:1,liv:1},extras:{oven:1,fridge:0,win:0,load:0,linen:0,pet:0},type:'deep',freq:'once',size:'1',state:'1',biz:'Maple Street Cleaning',cust:'Jordan P.',note:'Price includes all supplies. Please leave the driveway clear.',cur:'$',n:Object.fromEntries(NUMS.map(x=>[x[0],x[2]]))});
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch{return false}};
+const merge=o=>{const f=fresh();return{...f,...o,rooms:{...f.rooms,...o?.rooms},extras:{...f.extras,...o?.extras},n:{...f.n,...o?.n}}};
+let S=merge(read(KEY,{})),saved=read(SKEY,[]);if(!Array.isArray(saved))saved=[];
+const money=v=>S.cur+v.toLocaleString('en-US',{maximumFractionDigits:2});
+const num=v=>Number.isFinite(+v)&&+v>=0?+v:0;
+function calc(){
+  const n=S.n,mins=ROOMS.reduce((a,[k,,m])=>a+S.rooms[k]*m,0)+(ROOMS.some(([k])=>S.rooms[k])?20:0);
+  const mult=S.type==='std'?1:num(n[S.type]);
+  const hours=mins*S.size*S.state*mult/60;
+  const clean=hours*num(n.rate),disc=S.freq==='once'?0:clean*Math.min(num(n[S.freq]),100)/100;
+  const ex=EXTRAS.map(([k,l])=>[l,S.extras[k],S.extras[k]*num(n[k])]).filter(x=>x[1]);
+  const exSum=ex.reduce((a,x)=>a+x[2],0),raw=clean-disc+exSum,total=Math.round(raw/5)*5;
+  const exH=ex.reduce((a,x)=>a+x[1],0)*0.25,work=hours+exH;
+  const keep=work?(total-num(n.sup)-num(n.trav))/work:0;
+  return{hours:work,ex,disc:Math.round(disc),clean:total-Math.round(exSum)+Math.round(disc),total,keep,site:work/Math.max(1,num(n.crew))};
+}
+const li=(a,b)=>{const e=document.createElement('li'),s=document.createElement('span'),m=document.createElement('b');s.textContent=a;m.textContent=b;e.append(s,m);return e};
+const roomText=()=>ROOMS.filter(([k])=>S.rooms[k]).map(([k,l])=>{const c=S.rooms[k];return c+' '+(c===1?l.slice(0,-1):l).toLowerCase()}).join(', ');
+const until=()=>{const d=new Date();d.setDate(d.getDate()+14);return d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})};
+const tName=()=>TYPES.find(t=>t[0]===S.type)[1],fr=()=>FREQS.find(f=>f[0]===S.freq);
+const hrs=h=>{const q=Math.round(h*4)/4;return q+(q===1?' hour':' hours')};
+function draw(){
+  const c=calc();
+  $('pBiz').textContent=S.biz||'Your business';$('pTo').textContent='Quote for '+(S.cust||'your customer');
+  const L=[li(tName()+(tName().includes('clean')?'':' clean'),money(c.clean))];
+  if(c.disc)L.push(li(fr()[1]+' discount','−'+money(c.disc)));
+  c.ex.forEach(x=>L.push(li(x[0]+(x[1]>1?' × '+x[1]:''),money(Math.round(x[2])))));
+  $('lines').replaceChildren(...L);
+  $('per').textContent=fr()[2];$('total').textContent=$('total2').textContent=money(c.total);
+  $('pNote').textContent=!c.hours?'Add the rooms to price this job.':(roomText()||'Extras only')+'. About '+hrs(c.site)+' on site. Good until '+until()+'.'+(S.note?' '+S.note:'');
+  $('keep').hidden=!c.hours;const low=c.hours>0&&c.keep<num(S.n.min);$('keep').classList.toggle('low',low);
+  $('keepN').textContent=(c.keep<0?'−':'')+money(Math.round(Math.abs(c.keep)))+' an hour';
+  $('keepT').textContent=low?'Below the '+money(num(S.n.min))+' you set. Raise the price or trim the job.':'left per work hour after supplies and travel, before tax and wages.';
+  ROOMS.forEach(([k])=>$('r-'+k).value=S.rooms[k]);EXTRAS.forEach(([k])=>$('x-'+k).value=S.extras[k]);
+  write(KEY,S);
+}
+function fill(){
+  ['size','state','biz','cust','note'].forEach(k=>$(k).value=S[k]);$('cur').value=S.cur;
+  NUMS.forEach(([k])=>$('n-'+k).value=S.n[k]);
+  $('t-'+S.type).checked=true;$('f-'+S.freq).checked=true;draw();list();
+}
+const stepper=(p,g)=>([k,l])=>`<div class="step"><span id="${p}l-${k}">${l}</span><div><button type="button" data-g="${g}" data-k="${k}" data-d="-1" aria-label="Fewer: ${l}">−</button><output id="${p}-${k}" aria-labelledby="${p}l-${k}">0</output><button type="button" data-g="${g}" data-k="${k}" data-d="1" aria-label="More: ${l}">+</button></div></div>`;
+$('rooms').innerHTML=ROOMS.map(stepper('r','rooms')).join('');$('extras').innerHTML=EXTRAS.map(stepper('x','extras')).join('');
+const pick=(p,nm)=>([k,l])=>`<label><input type="radio" name="${nm}" id="${p}-${k}" value="${k}"><span>${l}</span></label>`;
+$('type').innerHTML=TYPES.map(pick('t','type')).join('');$('freq').innerHTML=FREQS.map(pick('f','freq')).join('');
+$('nums').innerHTML='<label for="cur">Currency<select id="cur"><option>$</option><option>£</option><option>€</option></select></label>'+NUMS.map(([k,l])=>`<label for="n-${k}">${l}<input type="number" id="n-${k}" min="0" step="any" inputmode="decimal"></label>`).join('');
+const say=t=>{$('said').textContent=t};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const o=S[b.dataset.g],k=b.dataset.k;o[k]=Math.min(40,Math.max(0,o[k]+ +b.dataset.d));draw()});
+document.addEventListener('input',e=>{const t=e.target,i=t.id;if(t.name==='type')S.type=t.value;else if(t.name==='freq')S.freq=t.value;else if(i.startsWith('n-'))S.n[i.slice(2)]=num(t.value);else if(i)S[i]=t.value;draw()});
+$('form').addEventListener('submit',e=>e.preventDefault());
+const message=()=>{const c=calc();return[`Hi${S.cust?' '+S.cust:''}, here is your cleaning quote from ${S.biz||'us'}.`,'',...[...$('lines').children].map(x=>x.children[0].textContent+': '+x.children[1].textContent),'',`Total: ${money(c.total)} (${fr()[2]})`,$('pNote').textContent,'','Reply YES to book.'].join('\n')};
+$('copy').addEventListener('click',async()=>{if(!calc().hours)return say('Add the rooms first.');try{await navigator.clipboard.writeText(message());say('Copied. Paste it into a text or email.')}catch{say('Copying was blocked here. Select the quote text and copy it.')}});
+$('save').addEventListener('click',()=>{if(!calc().hours)return say('Add the rooms first.');saved.unshift({id:Date.now(),s:structuredClone(S),t:calc().total});say(write(SKEY,saved)?'Saved in this browser.':'This browser does not allow saving.');list()});
+$('reset').addEventListener('click',()=>{const f=fresh();S={...f,biz:S.biz,note:S.note,cur:S.cur,n:S.n,cust:'',type:'std',rooms:{bed:0,bath:0,half:0,kit:0,liv:0},extras:{...f.extras,oven:0}};fill();say('Ready for the next home.')});
+let framed=true;try{framed=self!==top}catch{}
+if(framed)$('print').hidden=true;else $('print').addEventListener('click',()=>print());
+function list(){
+  $('none').hidden=saved.length>0;
+  $('saved').replaceChildren(...saved.map(q=>{const e=document.createElement('li'),s=document.createElement('span');s.textContent=(q.s?.cust||'No name')+', '+(q.s?.cur||'$')+q.t+', '+new Date(q.id).toLocaleDateString('en-US',{month:'short',day:'numeric'});
+    const b=(t,f)=>{const x=document.createElement('button');x.type='button';x.className='btn';x.textContent=t;x.onclick=f;return x};
+    e.append(s,b('Open',()=>{S=merge(q.s);fill();say('Quote reopened.');$('quote').scrollIntoView()}),b('Delete',()=>{saved=saved.filter(z=>z!==q);write(SKEY,saved);list()}));return e}));
+}
+const hot=window.claude?.hot,start=d=>{if(d?.S)S=merge(d.S);fill()};
+hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
